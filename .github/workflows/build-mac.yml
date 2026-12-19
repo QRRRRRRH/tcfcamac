@@ -20,8 +20,11 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run desktop:build:mac
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Verify ad-hoc signature
+        run: |
+          app="release/mac-arm64/TCF Canada.app"
+          codesign -dv --verbose=4 "$app"
+          codesign --verify --deep --strict "$app"
       - uses: actions/upload-artifact@v4
         with:
           name: tcfca-mac
@@ -39,5 +42,5 @@ jobs:
           else
             gh release create "$tag" release/*.dmg release/*.zip \
               --title "TCF Canada Mac $tag" \
-              --notes "未公证的 Mac 测试安装包。Apple 芯片请下 arm64，Intel Mac 请下 x64。首次打开若被拦截，到系统设置 → 隐私与安全性 → 仍要打开。"
+              --notes "未公证的 Mac 测试安装包。Apple 芯片请下 arm64。若提示已损坏，先把应用拖到应用程序，再在终端执行：xattr -cr \"/Applications/TCF Canada.app\""
           fi

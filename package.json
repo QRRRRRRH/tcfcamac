@@ -1,6 +1,6 @@
 {
   "name": "tcfca-mac",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "TCF Canada Mac desktop shell",
   "author": "TCFCA",
@@ -47,7 +47,7 @@
       "artifactName": "TCF-Canada-Desktop-${version}-mac-${arch}.${ext}",
       "category": "public.app-category.education",
       "icon": "public/icons/tcfca-512.png",
-      "identity": null,
+      "identity": "-",
       "hardenedRuntime": false,
       "gatekeeperAssess": false
     }
