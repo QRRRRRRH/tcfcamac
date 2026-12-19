@@ -1,0 +1,55 @@
+{
+  "name": "tcfca-mac",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TCF Canada Mac desktop shell",
+  "author": "TCFCA",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "test": "node --test electron/main.test.cjs",
+    "desktop": "electron electron/main.cjs",
+    "desktop:build:mac": "electron-builder --mac dmg zip"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "cn.tcfca.desktop",
+    "productName": "TCF Canada",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json",
+      "public/icons/tcfca-512.png"
+    ],
+    "asar": true,
+    "icon": "public/icons/tcfca-512.png",
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "artifactName": "TCF-Canada-Desktop-${version}-mac-${arch}.${ext}",
+      "category": "public.app-category.education",
+      "icon": "public/icons/tcfca-512.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    }
+  }
+}
