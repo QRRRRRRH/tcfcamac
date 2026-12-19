@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node --test electron/main.test.cjs",
     "desktop": "electron electron/main.cjs",
-    "desktop:build:mac": "electron-builder --mac dmg zip"
+    "desktop:build:mac": "electron-builder --mac dmg zip --publish never"
   },
   "devDependencies": {
     "electron": "^43.2.0",
